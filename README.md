@@ -133,6 +133,13 @@ Remove watched repositories:
 pypi-insiders repos remove pawamoy-insiders/devboard
 ```
 
+This also removes the cached repository clones and their distribution files from the local PyPI index.
+If you started the server with `--dist-dir`, use the same directory when removing repositories:
+
+```bash
+pypi-insiders repos remove pawamoy-insiders/devboard --dist-dir /path/to/distributions
+```
+
 Start/stop the local PyPI index, get the server status:
 
 ```bash

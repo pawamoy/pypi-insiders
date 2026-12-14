@@ -21,6 +21,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from pypi_insiders._internal.repos import RepositoryCache, RepositoryConfig
+from pypi_insiders._internal.server import remove_distributions
 
 if TYPE_CHECKING:
     import argparse
@@ -56,7 +57,7 @@ def run_repos_list(opts: argparse.Namespace) -> int:
 
 
 def run_repos_remove(opts: argparse.Namespace) -> int:
-    """Command to remove repositories.
+    """Remove repositories, cached clones, and their local distributions.
 
     Parameters:
         opts: The parsed CLI arguments.
@@ -65,10 +66,13 @@ def run_repos_remove(opts: argparse.Namespace) -> int:
         A CLI exit code.
     """
     repos = RepositoryConfig(opts.conf_path)
+    configured_repos = repos.get_repositories()
+    packages = {configured_repos[repo] for repo in opts.repositories if repo in configured_repos}
     repos.remove_repositories(opts.repositories)
     cache = RepositoryCache(opts.repo_dir)
     for repo in opts.repositories:
         cache.remove(repo)
+    remove_distributions(packages, dist_dir=opts.dist_dir)
     return 0
 
 

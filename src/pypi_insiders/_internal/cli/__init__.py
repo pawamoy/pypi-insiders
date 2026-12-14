@@ -353,6 +353,7 @@ def get_parser() -> argparse.ArgumentParser:
     add_arg_repositories_packages(repos_add)
     add_arg_repositories(repos_remove)
     add_arg_repo_dir(repos_remove)
+    add_arg_dist_dir(repos_remove)
 
     # add server options
     add_arg_dist_dir(server)

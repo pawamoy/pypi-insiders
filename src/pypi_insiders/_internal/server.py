@@ -26,6 +26,7 @@ from typing import TYPE_CHECKING
 from urllib.parse import quote, urlparse, urlunparse
 
 import psutil
+from packaging.utils import canonicalize_name, parse_sdist_filename, parse_wheel_filename
 from twine.commands.upload import upload
 from twine.settings import Settings
 from unearth import PackageFinder
@@ -130,6 +131,29 @@ class DistCollection:
                 ),
                 [str(dist) for dist in dists],
             )
+
+
+def remove_distributions(packages: Iterable[str], *, dist_dir: str | Path = DEFAULT_DIST_DIR) -> None:
+    """Remove local wheels and source distributions for the given packages.
+
+    Parameters:
+        packages: The distribution names to remove.
+        dist_dir: The directory containing the distribution files.
+    """
+    package_names = {canonicalize_name(package) for package in packages}
+    if not package_names:
+        return
+
+    for dist in Path(dist_dir).rglob("*"):
+        if not dist.is_file():
+            continue
+        # Parse package names so removing a package also preserves similarly named packages.
+        try:
+            name = parse_wheel_filename(dist.name)[0] if dist.suffix == ".whl" else parse_sdist_filename(dist.name)[0]
+        except ValueError:
+            continue
+        if name in package_names:
+            dist.unlink()
 
 
 def start_server(
