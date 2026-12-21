@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [1.1.2](https://github.com/pawamoy/pypi-insiders/releases/tag/1.1.2) - 2026-12-21
+
+<small>[Compare with 1.1.1](https://github.com/pawamoy/pypi-insiders/compare/1.1.1...1.1.2)</small>
+
+### Code Refactoring
+
+- When removing a watched project, also remove distributions ([0ac10dc](https://github.com/pawamoy/pypi-insiders/commit/0ac10dc6db4597a68089ce1b6eb4705b2ac6aa87) by Timothée Mazzucotelli). [Issue-7](https://github.com/pawamoy/pypi-insiders/issues/7)
+
 ## [1.1.1](https://github.com/pawamoy/pypi-insiders/releases/tag/1.1.1) - 2026-10-06
 
 <small>[Compare with 1.1.0](https://github.com/pawamoy/pypi-insiders/compare/1.1.0...1.1.1)</small>
