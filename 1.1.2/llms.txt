@@ -1,0 +1,11 @@
+# PyPI Insiders
+
+> Self-hosted PyPI server with automatic updates for Insiders versions of projects.
+
+## Usage
+
+- [Overview](<https://pawamoy.github.io/pypi-insiders/1.1.2/index.md>)
+
+## API
+
+- [API reference](<https://pawamoy.github.io/pypi-insiders/1.1.2/reference/api/index.md>)
